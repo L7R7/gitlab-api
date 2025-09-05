@@ -8,6 +8,9 @@ stages:
 build:
   stage: build
   image: fpco/stack-build:lts-22
+  variables:
+    KUBERNETES_MEMORY_REQUEST: 1Gi
+    KUBERNETES_MEMORY_LIMIT: 2Gi
   timeout: 2h
   cache:
     paths:
