@@ -16,7 +16,7 @@ spec = do
   jsonSpec @Package
   describe "golden tests" $ do
     it "Package" $ do
-      let package = Package (Id 12) (Name "my-package") "1.2.3" "maven" (PackageLinks "/my-group/my-package")
+      let package = Package (Id 12) (Name "my-package") "1.2.3" "maven" (PackageLinks "/my-group/my-package") (Id 34)
       pureGoldenJSONValueFile "test_resources/package/package.json" package
 
 instance GenValid Package
