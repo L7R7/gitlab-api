@@ -7,13 +7,15 @@ import Data.Validity (Validity)
 import Data.Validity.Text ()
 import GHC.Generics (Generic)
 import Gitlab.Lib
+import Gitlab.Project (Project)
 
 data Package = Package
   { packageId :: Id Package,
     packageName :: Name Package,
     packageVersion :: Text,
     packageType :: Text,
-    packageLinks :: PackageLinks
+    packageLinks :: PackageLinks,
+    packageProjectId :: Id Project
   }
   deriving stock (Eq, Show, Generic)
   deriving (FromJSON, ToJSON) via (Autodocodec Package)
@@ -29,6 +31,7 @@ instance HasCodec Package where
         <*> requiredField' "version" .= packageVersion
         <*> requiredField' "package_type" .= packageType
         <*> requiredField' "_links" .= packageLinks
+        <*> requiredField' "project_id" .= packageProjectId
 
 newtype PackageLinks = PackageLinks
   { packageLinksWebPath :: Text -- todo: is this a Path Abs File?
