@@ -35,8 +35,8 @@
             "Commit": {
                 "properties": {
                     "committed_date": {
-                        "additionalProperties": true,
-                        "description": "LocalTime"
+                        "description": "UTCTime",
+                        "type": "string"
                     }
                 },
                 "required": [
@@ -53,7 +53,7 @@
                     "id": {
                         "maximum": 9223372036854775807,
                         "minimum": -9223372036854775808,
-                        "type": "number"
+                        "type": "integer"
                     },
                     "name": {
                         "type": "string"
@@ -76,8 +76,8 @@
                         "type": "boolean"
                     },
                     "created_at": {
-                        "additionalProperties": true,
-                        "description": "LocalTime"
+                        "description": "UTCTime",
+                        "type": "string"
                     },
                     "duration": {
                         "type": "number"
@@ -86,13 +86,13 @@
                         "type": "string"
                     },
                     "finished_at": {
-                        "additionalProperties": true,
-                        "description": "LocalTime"
+                        "description": "UTCTime",
+                        "type": "string"
                     },
                     "id": {
                         "maximum": 9223372036854775807,
                         "minimum": -9223372036854775808,
-                        "type": "number"
+                        "type": "integer"
                     },
                     "name": {
                         "type": "string"
@@ -107,8 +107,8 @@
                         "type": "string"
                     },
                     "started_at": {
-                        "additionalProperties": true,
-                        "description": "LocalTime"
+                        "description": "UTCTime",
+                        "type": "string"
                     },
                     "status": {
                         "enum": [
@@ -162,8 +162,8 @@
             "MergeRequest": {
                 "properties": {
                     "created_at": {
-                        "additionalProperties": true,
-                        "description": "LocalTime"
+                        "description": "UTCTime",
+                        "type": "string"
                     },
                     "description": {
                         "nullable": true,
@@ -204,12 +204,12 @@
                         "description": "NOTE: IID OF THE MR, NOT ID",
                         "maximum": 9223372036854775807,
                         "minimum": -9223372036854775808,
-                        "type": "number"
+                        "type": "integer"
                     },
                     "project_id": {
                         "maximum": 9223372036854775807,
                         "minimum": -9223372036854775808,
-                        "type": "number"
+                        "type": "integer"
                     },
                     "title": {
                         "type": "string"
@@ -267,7 +267,7 @@
                     "id": {
                         "maximum": 9223372036854775807,
                         "minimum": -9223372036854775808,
-                        "type": "number"
+                        "type": "integer"
                     },
                     "merge_method": {
                         "enum": [
@@ -341,7 +341,7 @@
                     "id": {
                         "maximum": 9223372036854775807,
                         "minimum": -9223372036854775808,
-                        "type": "number"
+                        "type": "integer"
                     }
                 },
                 "required": [

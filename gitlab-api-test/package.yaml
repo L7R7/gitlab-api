@@ -51,7 +51,6 @@ tests:
     dependencies:
       - gitlab-api-types
       - gitlab-api-servant
-      - autodocodec
       - autodocodec-openapi3
       - extra
       - genvalidity-scientific

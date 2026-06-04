@@ -67,8 +67,7 @@ test-suite test
   build-tool-depends:
       sydtest-discover:sydtest-discover
   build-depends:
-      autodocodec
-    , autodocodec-openapi3
+      autodocodec-openapi3
     , base >=4.7 && <5
     , extra
     , genvalidity-path

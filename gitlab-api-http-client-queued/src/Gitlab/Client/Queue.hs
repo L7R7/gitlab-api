@@ -18,7 +18,7 @@ import Data.Aeson hiding (Value)
 import Data.Either.Combinators (mapLeft)
 import Data.Foldable (traverse_)
 import Data.List.NonEmpty
-import Data.Text
+import Data.Text hiding (Empty)
 import Gitlab.Internal.Types
 import Gitlab.Internal.Util
 import Network.HTTP.Simple

@@ -7,7 +7,7 @@ import Data.Aeson (FromJSON)
 import Data.Either.Combinators
 import Data.List.NonEmpty
 import Data.Scientific
-import Data.Text
+import Data.Text hiding (show)
 import Data.Validity
 import Data.Validity.URI ()
 import GHC.Generics

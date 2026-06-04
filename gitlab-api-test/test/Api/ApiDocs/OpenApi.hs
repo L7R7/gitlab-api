@@ -2,8 +2,7 @@
 
 module Api.ApiDocs.OpenApi () where
 
-import Autodocodec
-import Autodocodec.OpenAPI ()
+import Autodocodec.OpenAPI (declareNamedSchemaViaCodec)
 import Data.OpenApi (ToParamSchema (..), ToSchema (..))
 import Gitlab.Branch
 import Gitlab.Group
@@ -16,16 +15,23 @@ import Gitlab.Project
 instance ToParamSchema (Id a) where
   toParamSchema _ = mempty -- todo
 
-deriving via (Autodocodec Version) instance (ToSchema Version)
+instance ToSchema Version where
+  declareNamedSchema = declareNamedSchemaViaCodec
 
-deriving via (Autodocodec Metadata) instance (ToSchema Metadata)
+instance ToSchema Metadata where
+  declareNamedSchema = declareNamedSchemaViaCodec
 
-deriving via (Autodocodec Project) instance (ToSchema Project)
+instance ToSchema Project where
+  declareNamedSchema = declareNamedSchemaViaCodec
 
-deriving via (Autodocodec Job) instance (ToSchema Job)
+instance ToSchema Job where
+  declareNamedSchema = declareNamedSchemaViaCodec
 
-deriving via (Autodocodec Group) instance (ToSchema Group)
+instance ToSchema Group where
+  declareNamedSchema = declareNamedSchemaViaCodec
 
-deriving via (Autodocodec MergeRequest) instance (ToSchema MergeRequest)
+instance ToSchema MergeRequest where
+  declareNamedSchema = declareNamedSchemaViaCodec
 
-deriving via (Autodocodec Branch) instance (ToSchema Branch)
+instance ToSchema Branch where
+  declareNamedSchema = declareNamedSchemaViaCodec
